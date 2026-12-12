@@ -1,0 +1,39 @@
+# BD Job Photo Resizer — Quality, Testing & Release Notes
+
+## Product scope
+A free, static, browser-based image preparation toolkit for Bangladesh job applicants. Hosting and deployment use GitHub Pages and GitHub Actions. No paid hosting, API, domain, analytics, or advertising integration is required.
+
+## Current tools
+- Job photo preset: 300 × 300 px (convenience only; not a universal recruitment standard).
+- Signature preset: 300 × 80 px (convenience only; not a universal recruitment standard).
+- 35 × 45 mm convenience preset: approximately 413 × 531 px at 300 DPI.
+- Custom dimensions: 1–5000 px per side.
+- Image formats: JPG, PNG and WebP, subject to browser encoding support.
+- Fit modes: cover (crop to fill) and contain (show the full image).
+- Crop positioning: horizontal and vertical controls.
+- Best-effort KB targets for lossy formats. PNG is lossless and the target cannot be guaranteed.
+- Browser-local Canvas processing; selected source images are not uploaded to this project's image-processing server.
+
+## Important limitations
+Presets do not represent official government or recruitment standards. The user must follow the current recruitment notice and destination portal. Pixel dimensions do not validate background, head position, identity, recency, signature authenticity, or portal acceptance. A selected compression target is not a guarantee.
+
+## Automated checks
+The GitHub Actions workflow runs Playwright Chromium tests before deploying to GitHub Pages. The browser test checks:
+- Sitemap entries point to files in the repository.
+- Each indexed page has a unique title, useful meta description and canonical URL.
+- Local links resolve to existing files.
+- Photo and signature presets, custom dimensions and JPG/PNG/WebP output.
+- Bengali/English language toggle in both directions.
+- Reset followed by a fresh image upload and processing.
+- Tool deep links can preselect a preset, format and compression target.
+- No horizontal overflow at 320, 360, 390, 768, 1024 and 1440 CSS-pixel viewport widths.
+
+A successful workflow run is required before describing the latest source as tested and deployed. A previous successful run does not certify later commits.
+
+## Search and monetization readiness checklist
+- Keep sitemap.xml and robots.txt aligned with real, useful pages.
+- Keep page titles, descriptions and canonicals unique and accurate.
+- Publish original, genuinely useful instructions; avoid mass-produced doorway pages.
+- Keep About, Contact, Privacy and Terms accessible.
+- Do not add advertising until the site has been reviewed for content quality, navigation, privacy disclosures and policy compliance.
+- Google decides whether and how to show title snippets and descriptions. Indexing and AdSense approval are not guaranteed.
