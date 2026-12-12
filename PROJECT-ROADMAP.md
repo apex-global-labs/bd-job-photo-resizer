@@ -29,8 +29,9 @@
 - GitHub Actions run #34 completed successfully: browser/SEO smoke test, Pages artifact build and deployment all passed.
 - Search Console indexing, real Android/iOS manual checks and AdSense approval are not established by the Actions run.
 
-## Current integrated delivery
-- Add browser-only batch image resizing with per-file downloads.
-- Add browser-only multi-image to A4 PDF conversion.
-- Add advanced-tool pages to homepage navigation, sitemap and automated coverage.
-- Continue with bilingual tool documentation, schema and complete core/advanced regression tests.
+## Current integrated delivery status
+- Phase 1–2: delivered; premium homepage UI is merged and its Playwright, build and Pages deployment checks passed in run #34.
+- Phase 3: batch image resizing and multi-image A4 PDF generation were merged in PR #4 after Playwright and build checks passed. PR checks now skip production deployment; the production push workflow remains responsible for publishing main.
+- Phase 4: PR #5 adds Bengali landing pages for all seven core tools, reciprocal hreflang, structured metadata, sitemap coverage and accessibility-first navigation. Validation is pending.
+- Phase 5: existing browser/SEO smoke suite now covers core transforms, advanced batch/PDF output, language alternates, keyboard skip navigation and responsive widths. Manual Android/iOS, screen-reader and Lighthouse evidence remains outstanding.
+- Phase 6: GitHub Pages deployment is automated on main. Search Console indexing, analytics setup and AdSense review remain external/manual tasks; no approval or ranking is assumed.
