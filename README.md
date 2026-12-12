@@ -1,18 +1,33 @@
-# BD Job Photo Resizer
+# BD Job Photo Resizer Pro
 
-A free static browser-side image preparation utility for Bangladesh job applicants.
+Free, static, browser-based photo and signature preparation tools for Bangladesh job applicants.
 
-## Prototype
-- 300×300 photo and 300×80 signature presets
-- Custom dimensions and 35×45 mm at 300 DPI preset (413×531 px)
-- JPG, PNG and WebP export where supported
-- Best-effort KB compression for JPG/WebP
-- Cover/contain fit without stretching
-- Local Canvas processing; no image upload endpoint
-- Responsive layout, theme toggle, About, Contact, Privacy and applicant guide
-- Sitemap and robots.txt
+## Live site
+https://apex-global-labs.github.io/bd-job-photo-resizer/
 
-## Publish with GitHub Pages
-Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
+## Features
+- 300×300 px job photo and 300×80 px signature convenience presets
+- 35×45 mm at 300 DPI convenience preset (413×531 px)
+- Custom pixel dimensions (1–5000 px)
+- Cover/contain fit and horizontal/vertical crop positioning
+- JPG, PNG and WebP export where supported by the browser
+- Best-effort target-size compression for lossy formats
+- English/Bengali homepage interface toggle
+- Dedicated SEO landing pages for photo, signature, compression, conversion and custom resizing
+- Bengali and English applicant guides
+- Responsive mobile layout, dark theme, reset and local browser processing
+- About, Contact, Privacy and Terms pages
+- XML sitemap and robots.txt
+- GitHub Actions browser smoke tests before deployment
 
-The presets are convenience options, not universal requirements. Always follow the specific recruitment circular. KB targets are best-effort. Remaining work includes crop positioning/zoom, full Bengali UI, distinct SEO pages, automated browser/accessibility/performance tests, and final policy review.
+## Local development
+Run a static server from the repository root, for example: `python3 -m http.server 4173`.
+
+## Deployment
+GitHub Actions runs browser/SEO smoke tests, builds the Pages artifact and deploys to GitHub Pages.
+
+## Important limitations
+Presets are conveniences, not official requirements. Always follow the exact recruitment circular and portal instructions. KB targets are best-effort and cannot be guaranteed; PNG is lossless. This tool does not certify passport-photo or recruitment compliance. Image processing occurs in the user's browser and selected images are not uploaded to this site's image-processing server.
+
+## AdSense readiness
+The site includes original utility pages, guides, About, Contact, Privacy and Terms pages. AdSense code is not installed and approval is not guaranteed. Review policies and the complete live site before applying.
