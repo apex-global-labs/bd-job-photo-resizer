@@ -1,0 +1,1 @@
+# bd-job-photo-resizer
