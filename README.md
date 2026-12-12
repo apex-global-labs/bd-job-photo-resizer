@@ -15,7 +15,7 @@ https://apex-global-labs.github.io/bd-job-photo-resizer/
 - English/Bengali homepage interface toggle
 - Dedicated SEO landing pages for photo, signature, compression, conversion and custom resizing
 - Bengali and English applicant guides
-- Responsive mobile layout, dark theme, reset and local browser processing
+- Premium mobile-first workspace with drag-and-drop upload, persistent dark/light theme, accessible controls, custom SVG branding, reset and local browser processing
 - About, Contact, Privacy and Terms pages
 - XML sitemap and robots.txt
 - GitHub Actions browser smoke tests before deployment
