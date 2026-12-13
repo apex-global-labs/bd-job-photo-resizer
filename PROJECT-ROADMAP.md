@@ -42,3 +42,10 @@
 - Batch workflow expansion: progress feedback, best-effort KB target and ZIP export of completed outputs.
 - PDF workflow expansion: A4, US Letter or image-proportional pages, orientation, margins and JPEG quality settings.
 - These are browser-local features; the GitHub Pages static-hosting model remains unchanged. They must pass the current browser workflow before release.
+
+
+## SEO master upgrade (13 Dec 2026)
+- Added SoftwareApplication metadata to English core tool landing pages and Bengali advanced-tool pages; added Article metadata to all eight bilingual applicant guides and CollectionPage/ItemList metadata to the tools directory.
+- Added visible FAQ-aligned FAQPage data to the seven English core tool pages. Structured data is descriptive only and does not guarantee rich results or ranking.
+- Expanded browser SEO smoke coverage to include the complete bilingual tool and guide set and JSON-LD parse validation. Sitemap remains a static inventory and is checked against local repository files.
+- External Search Console actions, live indexing, backlink acquisition, Lighthouse field data and AdSense decisions remain separate from repository tests.
