@@ -26,8 +26,8 @@ jobs:
         run: npm install --no-save playwright
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Start local static server
-        run: python3 -m http.server 4173 >/tmp/site-server.log 2>&1 & sleep 2
+      - name: Start local static server with GitHub Pages base-path alias
+        run: ln -s . bd-job-photo-resizer && python3 -m http.server 4173 >/tmp/site-server.log 2>&1 & sleep 2
       - name: Run browser and SEO smoke tests
         run: node tests/browser-smoke.mjs
   build:
