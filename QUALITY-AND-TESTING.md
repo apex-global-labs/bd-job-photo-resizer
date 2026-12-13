@@ -41,3 +41,9 @@ A successful workflow run is required before describing the latest source as tes
 - Keep About, Contact, Privacy and Terms accessible.
 - Do not add advertising until the site has been reviewed for content quality, navigation, privacy disclosures and policy compliance.
 - Google decides whether and how to show title snippets and descriptions. Indexing and AdSense approval are not guaranteed.
+
+
+## SEO master validation additions
+- All English and Bengali tool landing pages and applicant guides are included in browser metadata/link checks.
+- JSON-LD is required on the homepage, tools directory, every tool landing page and all eight guides; every JSON-LD block must parse as valid JSON.
+- Structured data must describe visible page content. FAQ markup mirrors the FAQ text displayed on the relevant English tool pages; it is not a promise of FAQ rich-result display.
