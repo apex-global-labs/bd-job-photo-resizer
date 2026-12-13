@@ -49,3 +49,11 @@
 - Added visible FAQ-aligned FAQPage data to the seven English core tool pages. Structured data is descriptive only and does not guarantee rich results or ranking.
 - Expanded browser SEO smoke coverage to include the complete bilingual tool and guide set and JSON-LD parse validation. Sitemap remains a static inventory and is checked against local repository files.
 - External Search Console actions, live indexing, backlink acquisition, Lighthouse field data and AdSense decisions remain separate from repository tests.
+
+
+## Direct tool-first UX and SEO expansion (13 Dec 2026)
+- Core English and Bengali tool landing pages place the live shared image workspace before explanatory SEO content; tool-specific presets are preselected from each landing page.
+- The workspace uses a responsive auto-height embedded view. The redundant “Open/Explore tool” CTA is removed; SEO copy, FAQs, breadcrumbs and related-tool links remain below the interactive workspace.
+- Expanded per-page Open Graph/Twitter metadata, author metadata, BreadcrumbList JSON-LD, Bengali FAQPage JSON-LD aligned to visible FAQs, and related bilingual internal links.
+- Browser smoke coverage checks direct tool visibility, correct preset selection, iframe height updates, absence of redundant CTA, and existing sitemap/canonical/hreflang/schema/link checks.
+- SEO remains quality-led: no keyword stuffing, purchased links, false official requirements, ranking guarantees or indexing guarantees.
