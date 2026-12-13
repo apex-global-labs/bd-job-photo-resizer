@@ -35,3 +35,10 @@
 - Phase 4: PR #5 adds Bengali landing pages for all seven core tools, reciprocal hreflang, structured metadata, sitemap coverage and accessibility-first navigation. Validation is pending.
 - Phase 5: site-wide persistent dark/light theme and automatic skip navigation are being added to content and tool pages. Playwright now checks keyboard skip links and theme persistence across the complete page set. Manual Android/iOS, screen-reader and Lighthouse evidence remains outstanding.
 - Phase 6: GitHub Pages deployment is automated on main. Search Console indexing, analytics setup and AdSense review remain external/manual tasks; no approval or ranking is assumed.
+
+
+## Premium tool-suite expansion (13 Dec 2026)
+- Precision editing controls are being added to the shared workspace: 90° rotation, horizontal/vertical flip, zoom-assisted crop, selectable background and transparent PNG output, iterative lossy compression targeting, and before/after size diagnostics.
+- Batch workflow expansion: progress feedback, best-effort KB target and ZIP export of completed outputs.
+- PDF workflow expansion: A4, US Letter or image-proportional pages, orientation, margins and JPEG quality settings.
+- These are browser-local features; the GitHub Pages static-hosting model remains unchanged. They must pass the current browser workflow before release.
