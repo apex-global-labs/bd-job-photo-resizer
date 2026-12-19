@@ -41,3 +41,9 @@ Phase B remains in progress until browser/mobile/accessibility verification is c
 - Image bytes, selected filename, EXIF and temporary preview URL are not intentionally transmitted. Repository code search found no Google Analytics, AdSense, gtag, Google Tag Manager or `sendBeacon` tracking markers; smoke tests now guard against those integrations in tool HTML and image-engine/app source.
 - Decimal KB policy remains **1 KB = 1000 bytes**; min/max failure leaves download disabled and now exposes a specific reason plus Reset KB limits and Edit custom KB limits actions.
 - Content decision: Bengali guidance, preset explanations, FAQ, official BPSC reference and no-acceptance-guarantee disclaimer are placed below the homepage tool workspace. Presets are informational; the specific recruitment notice/application portal remains authoritative.
+
+
+## Explicit legacy KB-unit exception
+- Main single-image Resizer UI, engine and tests use decimal KB: **1 KB = 1000 bytes**.
+- Protected legacy `assets/batch-resizer.js` and `assets/image-to-pdf.js` retain their existing binary display/conversion behavior: **1 KB = 1024 bytes**.
+- This is an explicit compatibility exception, not a repo-wide uniform KB policy. The protected legacy files are not modified by this phase.
