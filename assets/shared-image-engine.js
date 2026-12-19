@@ -80,8 +80,17 @@ async function encodeStrict(canvas,{type='image/jpeg',quality=.85,maxKB=0,minKB=
   if(best){blob=best;selectedQuality=bestQ}
   else {blob=await blobOf(canvas,type,.01);selectedQuality=.01}
  }
+ if(type==='image/jpeg'&&minBytes>0&&blob.size<minBytes){
+  const fullQuality=await blobOf(canvas,type,1);
+  if(fullQuality.size<minBytes){blob=fullQuality;selectedQuality=1}
+  else{
+   let low=selectedQuality,high=1,best=null,bestQ=1;
+   for(let i=0;i<24;i++){const q=(low+high)/2,candidate=await blobOf(canvas,type,q);if(candidate.size>=minBytes){best=candidate;bestQ=q;high=q}else low=q}
+   if(best){blob=best;selectedQuality=bestQ}
+  }
+ }
  const facts=await verifyBlob(blob,type,width,height);
- if(facts.bytes>maxBytes)throw new Error('Maximum '+maxKB+' KB limit cannot be met with this image and format. Try Reset, lower dimensions, or Custom limit / another format. Download blocked.');
+ if(facts.bytes>maxBytes)throw new Error((type==='image/png'?'PNG is lossless and this naturally encoded output exceeds the maximum ': 'Maximum ')+maxKB+' KB limit cannot be met with this image and format. Try Reset, lower dimensions, or Custom limit / another format. Download blocked.');
  if(facts.bytes<minBytes)throw new Error('Minimum '+minKB+' KB limit cannot be met naturally by this encoding (actual '+(facts.bytes/1000).toFixed(2)+' KB). No padding or fake metadata was added. Adjust the limit or use Reset / Custom limit. Download blocked.');
  return {blob,bytes:facts.bytes,width:facts.width,height:facts.height,type:facts.type,quality:selectedQuality,verified:true};
 }
