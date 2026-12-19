@@ -1,10 +1,10 @@
 /* Phase D editor interaction helpers. The source image is never mutated. */
 (()=>{'use strict';
 function bindGestures({canvas,zoom,cropX,cropY,getOverflow,onStart,onChange}){
- const pointers=new Map();let single=null,pinch=null;
+ const pointers=new Map(),controller=new AbortController(),options={signal:controller.signal};let single=null,pinch=null;
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const point=e=>({x:e.clientX,y:e.clientY});
- const setInput=(el,value)=>{const min=Number(el.min||0),max=Number(el.max||100);el.value=String(Math.max(min,Math.min(max,value)));el.dispatchEvent(new Event('input',{bubbles:true}))};
+ const setInput=(el,value)=>{const min=Number(el.min||0),max=Number(el.max||100);el.value=String(Math.max(min,Math.min(max,value)))};
  canvas.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
   e.preventDefault();try{canvas.setPointerCapture?.(e.pointerId)}catch{}pointers.set(e.pointerId,point(e));
@@ -17,7 +17,7 @@ function bindGestures({canvas,zoom,cropX,cropY,getOverflow,onStart,onChange}){
   else if(single&&single.id===e.pointerId){const p=point(e),dx=p.x-single.origin.x,dy=p.y-single.origin.y;setInput(cropX,single.x-(single.overflow.x>0?dx/single.overflow.x*100:0));setInput(cropY,single.y-(single.overflow.y>0?dy/single.overflow.y*100:0));onChange()}
  });
  const release=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinch=null;if(pointers.size===0)single=null};
- canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
+ canvas.addEventListener('pointerup',release,options);canvas.addEventListener('pointercancel',release,options);canvas.addEventListener('lostpointercapture',release,options);
  canvas.addEventListener('keydown',e=>{
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key)){e.preventDefault();onStart();const step=e.shiftKey?5:1;
    if(e.key==='ArrowLeft')setInput(cropX,Number(cropX.value)-step);
