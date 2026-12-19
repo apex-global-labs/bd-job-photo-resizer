@@ -29,6 +29,10 @@ Run a static server from the repository root, for example: `python3 -m http.serv
 ## Deployment
 GitHub Actions runs browser/SEO smoke tests, builds the Pages artifact and deploys to GitHub Pages.
 
+## File-size unit policy
+- Main single-image Resizer uses decimal units: **1 KB = 1000 bytes** (UI, engine and tests).
+- Legacy Batch Resizer and Image to PDF retain their existing binary conversion: **1 KB = 1024 bytes**. This is an explicit compatibility exception; their protected source files are intentionally unchanged.
+
 ## Important limitations
 Presets are conveniences, not official requirements. Always follow the exact recruitment circular and portal instructions. KB targets are best-effort and cannot be guaranteed; PNG is lossless. This tool does not certify passport-photo or recruitment compliance. Image processing occurs in the user's browser and selected images are not uploaded to this site's image-processing server.
 
