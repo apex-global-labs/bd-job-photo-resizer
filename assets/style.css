@@ -145,3 +145,5 @@ body.dark .mode-choice{background:#162b3d;color:#e7f0f7;border-color:#365166}bod
 @media(prefers-reduced-motion:reduce){#editorCanvas,.editor-preview-wrap,.editor-warning{transition:none!important;animation:none!important}}
 
 #editorCanvas[hidden]{display:none!important}
+
+.limit-actions{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}.limit-actions p{margin:0 0 10px;color:var(--danger,#b42318);font-size:13px;line-height:1.55;overflow-wrap:anywhere}.limit-actions .actions{margin-top:0;flex-wrap:wrap}.limit-actions button{flex:1;min-width:140px}@media(max-width:600px){.limit-actions .actions{flex-direction:column}.limit-actions button{width:100%}}
