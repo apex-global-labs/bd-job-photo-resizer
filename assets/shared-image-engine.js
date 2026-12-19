@@ -14,6 +14,7 @@ function inspectFile(file){
  if(!file)return {valid:false,code:'missing',message:'Choose an image file to begin.'};
  const mime=(file.type||'').toLowerCase();
  if(/image\/(heic|heif)/.test(mime)||/\.(heic|heif)$/i.test(file.name||''))return {valid:false,code:'unsupported-heic',message:'HEIC/HEIF is not supported in this tool yet. Convert it to JPG, PNG or WebP on your device, then upload the converted file.'};
+ if(mime==='image/gif')return {valid:false,code:'animated-image',message:'GIF image detected (animation/multiple frames may be present). Animated images are not supported; choose a still JPG, PNG or WebP frame.'};
  if(!MIME.has(mime))return {valid:false,code:'unsupported-mime',message:'Unsupported image format. Please choose a JPG/JPEG, PNG or WebP file.'};
  if(file.size>MAX_INPUT_BYTES)return {valid:false,code:'oversized',message:'File exceeds the 15 MB input limit. Choose a smaller image.'};
  return {valid:true,mime,animated:null};
@@ -50,7 +51,7 @@ async function load(file){
   }
   if(!source.width||!source.height)throw new Error('Image decode failed: zero pixel dimensions.');
   return {source,animation,inspection,cleanup(){try{source.close()}catch{}if(objectUrl)URL.revokeObjectURL(objectUrl)}};
- }catch(error){try{bitmap?.close()}catch{}if(objectUrl)URL.revokeObjectURL(objectUrl);const mapped=classifyError(error,file);error.code=error.code||mapped.code;error.message=error.message||mapped.message;throw error}
+ }catch(error){try{bitmap?.close()}catch{}if(objectUrl)URL.revokeObjectURL(objectUrl);const mapped=classifyError(error,file);error.code=error.code||mapped.code;if(mapped.code==='oom'||mapped.code==='decode-failure')error.message=mapped.message;else error.message=error.message||mapped.message;throw error}
 }
 async function blobOf(canvas,type,quality){
  return new Promise((resolve,reject)=>{try{canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Canvas encoding returned no file.')) ,type,quality)}catch(error){reject(error)}});
