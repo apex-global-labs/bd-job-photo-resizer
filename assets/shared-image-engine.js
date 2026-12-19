@@ -6,8 +6,8 @@ const bytesForKB=kb=>Number(kb)*1000;
 const classifyError=(error,file)=>{
  const name=error?.name||'',message=String(error?.message||'');
  if(file?.size>MAX_INPUT_BYTES)return {code:'oversized',message:'File exceeds the 15 MB input limit. Choose a smaller image.'};
+ if(name==='OutOfMemoryError'||name==='QuotaExceededError'||/out of memory|memory pressure|allocation failed|insufficient memory|insufficient resources|oom/i.test(message))return {code:'oom',message:'Your device ran out of memory while processing. Try a smaller source image or lower output dimensions.'};
  if(name==='InvalidStateError'||/decode|corrupt|invalid image/i.test(message))return {code:'decode-failure',message:'The image could not be decoded. It may be corrupt; try opening and re-saving it.'};
- if(name==='QuotaExceededError'||/out of memory|allocation failed|oom/i.test(message))return {code:'oom',message:'Your device ran out of memory while processing. Try a smaller source image or lower output dimensions.'};
  return {code:'processing-failure',message:message||'Image processing failed. Try another image or smaller dimensions.'};
 };
 function inspectFile(file){
@@ -41,7 +41,7 @@ async function load(file){
  try{
   if(typeof createImageBitmap==='function'){
    try{bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});source={image:bitmap,width:bitmap.width,height:bitmap.height,close:()=>bitmap?.close()};}
-   catch{bitmap=null}
+   catch(error){const mapped=classifyError(error,file);if(mapped.code==='oom'){const memoryError=new Error(mapped.message,{cause:error});memoryError.name='OutOfMemoryError';memoryError.code='oom';throw memoryError}bitmap=null}
   }
   if(!source){
    objectUrl=URL.createObjectURL(file);
