@@ -1,0 +1,9 @@
+/* Phase 2 — subtle site-wide motion; content remains visible without JS and with reduced motion. */
+html.motion-ready [data-motion-reveal]:not([data-motion-visible]){opacity:0;transform:translate3d(0,18px,0);transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .62s cubic-bezier(.2,.7,.2,1);transition-delay:var(--motion-delay,0ms);will-change:opacity,transform}
+html.motion-ready [data-motion-reveal][data-motion-visible]{opacity:1;transform:translate3d(0,0,0)}
+html.motion-ready main>h1[data-motion-reveal],html.motion-ready main>p[data-motion-reveal]{transform:translate3d(0,12px,0)}
+.top{transition:box-shadow .3s ease,background-color .3s ease}
+a,button{ -webkit-tap-highlight-color:transparent}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.premium-tool-card,.directory-card,.features article,.editorial-sidebar>a{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}.premium-tool-card:hover,.directory-card:hover,.features article:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){html.motion-ready [data-motion-reveal],html.motion-ready [data-motion-visible],.top,a,button{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){html.motion-ready [data-motion-reveal]:not([data-motion-visible]){transform:translate3d(0,12px,0);transition-duration:.48s}}
