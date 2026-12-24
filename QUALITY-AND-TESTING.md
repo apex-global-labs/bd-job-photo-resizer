@@ -57,3 +57,9 @@ A successful workflow run is required before describing the latest source as tes
 - Performance review: capture mobile and desktop Lighthouse reports for homepage, tool landing page, batch workspace and PDF workspace; report LCP, INP/TBT, CLS, accessibility and best-practices scores without assuming a score.
 - Monetization gate: keep AdSense/analytics scripts disabled until the site has passed content, navigation, privacy and policy review. No ads, tracking pixels, consent claims or publisher IDs are added in this phase. Approval is solely Google's decision and is not guaranteed.
 - Manual checks and external approvals must be reported separately from automated CI results. Do not call this phase fully verified until the final evidence is collected.
+
+
+## Phase 6 — Launch & Growth Operations
+- Added `LAUNCH-AND-GROWTH.md` with release evidence gates, Search Console review steps, a 30-day content/measurement routine, metric definitions and a separate AdSense policy gate.
+- No new public routes, URL changes, sitemap/robots/canonical edits, analytics, advertising, paid services, service worker or backend were introduced.
+- Search indexing, ranking, traffic growth and AdSense approval remain external outcomes and are not guaranteed.
