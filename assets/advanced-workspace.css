@@ -40,4 +40,4 @@
 .dark .advanced-page .guide{background:linear-gradient(120deg,#183b38,#172d3a);border-color:#31594e}
 .dark .advanced-page .guide h2{color:#e1f4e9}
 @media(max-width:760px){.advanced-page{padding-top:26px}.advanced-page>h1{font-size:clamp(34px,9vw,42px);letter-spacing:-1.4px}.advanced-grid{gap:14px;margin:22px 0 28px}.advanced-grid>.panel{padding:19px;border-radius:19px}.advanced-page .upload{min-height:145px}.advanced-page .guide{margin:20px 0}}
-@media(prefers-reduced-motion:reduce){.advanced-page .upload,.advanced-page .primary,.advanced-page .download{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.advanced-page .upload,.advanced-page .primary,.advanced-page .download{transition:none!important}.advanced-page .upload:hover{transform:none!important}}
