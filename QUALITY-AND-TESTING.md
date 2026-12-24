@@ -19,7 +19,26 @@ A free, static, browser-based image preparation toolkit for Bangladesh job appli
 ## Important limitations
 Presets do not represent official government or recruitment standards. The user must follow the current recruitment notice and destination portal. Pixel dimensions do not validate background, head position, identity, recency, signature authenticity, or portal acceptance. A selected compression target is not a guarantee.
 
-## Advanced tools\n- Batch image resizer: up to 20 JPG/PNG/WebP images, each up to 15 MB, with shared dimensions, fit, format, quality, best-effort KB target, progress and individual downloads; successful outputs can also be packaged into one ZIP.\n- Image-to-PDF: up to 10 JPG/PNG/WebP images, each up to 15 MB, embedded as individual pages with A4/US Letter/original-proportion page sizing, portrait/landscape orientation, adjustable margins and image quality.\n- Both tools run entirely in the browser; no image upload service or external runtime dependency is used.\n\n## Site-wide accessibility checks\n- Every public page exposes a keyboard skip link before the page header/content.\n- Theme preference persists across homepage, tool landing pages, Bengali pages, guides and policy pages.\n- Dark theme retains readable text, links, form controls and footer contrast.\n\n## Integrated project acceptance checks\n- Batch resize must produce one output per valid input, retain the selected MIME type, respect dimension limits, and reject unsupported formats and files over 15 MB.\n- Image-to-PDF must produce a valid PDF header, correct page count, A4 page boxes, and a downloadable file; unsupported inputs and oversized batches must be rejected.\n- Bengali core and advanced pages must have unique titles, descriptions, canonicals and reciprocal hreflang alternates.\n\n## Automated checks
+## Advanced tools
+- Batch image resizer: up to 20 JPG/PNG/WebP images, each up to 15 MB, with shared dimensions, fit, format, quality, best-effort KB target, progress and individual downloads; successful outputs can also be packaged into one ZIP.
+- Image-to-PDF: up to 10 JPG/PNG/WebP images, each up to 15 MB, embedded as individual pages with A4/US Letter/original-proportion page sizing, portrait/landscape orientation, adjustable margins and image quality.
+- Both tools run entirely in the browser; no image upload service or external runtime dependency is used.
+
+## Site-wide accessibility checks
+- Every public HTML route, including clean routes and legacy aliases, must expose a keyboard skip link before the page header/content.
+- Automated route sweep checks document language, exactly one main landmark and H1, skip-link target/name/first keyboard focus, accessible names for buttons and links, associated labels or accessible names for form controls, and alt attributes on images.
+- Reduced-motion browser coverage verifies the homepage hero motion and advanced workspace hover states are suppressed when the user requests reduced motion.
+- Theme preference persists across homepage, tool landing pages, Bengali pages, guides and policy pages.
+- Dark theme retains readable text, links, form controls and footer contrast.
+- Automated checks do not replace manual keyboard, screen-reader, Android Chrome or iOS Safari review.
+
+## Integrated project acceptance checks
+- Batch resize must produce one output per valid input, retain the selected MIME type, respect dimension limits, and reject unsupported formats and files over 15 MB.
+- Image-to-PDF must produce a valid PDF header, correct page count, A4 page boxes, and a downloadable file; unsupported inputs and oversized batches must be rejected.
+- Bengali core and advanced pages must have unique titles, descriptions, canonicals and reciprocal hreflang alternates.
+- All 63 public HTML files must remain present; all 31 legacy .html aliases must be byte-identical to their clean-route /index.html counterparts.
+
+## Automated checks
 The GitHub Actions workflow runs Playwright Chromium tests before deploying to GitHub Pages. The browser test checks:
 - Rotation, flips, zoom framing controls and output size diagnostics.
 - Batch ZIP export and selected PDF page-size/margin/quality controls.
