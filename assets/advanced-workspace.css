@@ -1,0 +1,43 @@
+/* Phase 3 — advanced batch/PDF workspace presentation. No processing logic is changed. */
+.advanced-page{max-width:1180px;padding-top:clamp(30px,5vw,58px)}
+.advanced-page>.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(11,128,100,.18);border-radius:999px;background:rgba(11,128,100,.07);letter-spacing:1.2px}
+.advanced-page>h1{max-width:820px;margin:15px 0 12px;font-size:clamp(36px,5.2vw,58px);letter-spacing:-2px}
+.advanced-page>h1+p{max-width:760px;margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+.advanced-grid{align-items:stretch;gap:22px;margin:30px 0 34px}
+.advanced-grid>.panel{position:relative;padding:clamp(20px,3vw,30px);border:1px solid rgba(115,151,161,.22);border-radius:24px;background:rgba(255,255,255,.92);box-shadow:0 18px 48px rgba(17,48,72,.075)}
+.advanced-grid>.panel>h2{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:-.25px}
+.advanced-grid>.panel>h2:first-child:before{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:#e4f6ed;color:#087f67;font-size:13px;font-weight:900}
+.advanced-grid>.panel:first-child>h2:first-child:before{content:"01"}
+.advanced-grid>.panel:last-child>h2:first-child:before{content:"02"}
+.advanced-page .upload{display:grid;justify-items:center;gap:8px;min-height:168px;padding:24px 18px;border:1.5px dashed #80bda6;border-radius:19px;background:linear-gradient(145deg,#f5fcf8,#edf8f4);text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.advanced-page .upload:hover{border-color:#0b9872;background:#eaf8f1;transform:translateY(-2px)}
+.advanced-page .upload-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#d9f1e5;color:#087f67;font-size:26px}
+.advanced-page .upload b{font-size:14px}
+.advanced-page .upload small{color:#6a7e83}
+.advanced-page .field{margin:15px 0}
+.advanced-page .field>label{display:block;margin-bottom:7px;font-size:12px;font-weight:800;color:var(--navy)}
+.advanced-page .field input,.advanced-page .field select{min-height:46px;border:1px solid #d7e4e6;border-radius:12px;background:#fbfdfc;padding:10px 12px}
+.advanced-page .dimensions,.advanced-page .pdf-settings{gap:12px}
+.advanced-page .primary,.advanced-page .download{min-height:48px;border-radius:13px;font-weight:850;box-shadow:0 9px 22px rgba(8,127,103,.16)}
+.advanced-page .progress-track{height:9px;margin-top:17px;border-radius:99px;background:#e6efec;overflow:hidden}
+.advanced-page .progress-track>span{border-radius:99px;background:linear-gradient(90deg,#0b9872,#8bd7b3)}
+.advanced-page .note{padding:11px 13px;border-radius:11px;background:#f1f7f5;color:#526b6b;font-size:12px;line-height:1.6}
+.advanced-page .batch-result{padding:13px;border-radius:16px;background:rgba(246,251,249,.9);box-shadow:0 5px 16px rgba(17,48,72,.035)}
+.advanced-page .batch-result img{border:1px solid #e5eeeb}
+.advanced-page .batch-result .download{display:inline-flex;align-items:center;justify-content:center;width:max-content;min-height:36px;padding:8px 14px}
+.advanced-page .pdf-summary{min-height:180px;border:1px dashed #a9c9bc;border-radius:17px;background:linear-gradient(145deg,#f5fbf8,#edf6f4);color:#36565a}
+.advanced-page .empty{padding:20px 10px;text-align:center;color:#72858b;font-size:13px}
+.advanced-page .guide{padding:clamp(22px,4vw,34px);border:1px solid #d5e9df;border-radius:22px;background:linear-gradient(120deg,#edf8f2,#f5fafb)}
+.advanced-page .guide h2{margin-top:0;color:#174a43}
+.dark .advanced-grid>.panel{background:rgba(22,42,57,.94);border-color:#31505a;box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.dark .advanced-page .upload{background:linear-gradient(145deg,#183b38,#172d3a);border-color:#477c68}
+.dark .advanced-page .upload:hover{background:#1b4940}
+.dark .advanced-page .field>label{color:#e2f1eb}
+.dark .advanced-page .field input,.dark .advanced-page .field select{background:#203746;border-color:#3a5961;color:#eaf4f0}
+.dark .advanced-page .note{background:#203b3d;color:#c3d9d2}
+.dark .advanced-page .batch-result{background:#1a3440;border-color:#35535a}
+.dark .advanced-page .pdf-summary{background:linear-gradient(145deg,#183b38,#172d3a);border-color:#477c68;color:#d1e5dd}
+.dark .advanced-page .guide{background:linear-gradient(120deg,#183b38,#172d3a);border-color:#31594e}
+.dark .advanced-page .guide h2{color:#e1f4e9}
+@media(max-width:760px){.advanced-page{padding-top:26px}.advanced-page>h1{font-size:clamp(34px,9vw,42px);letter-spacing:-1.4px}.advanced-grid{gap:14px;margin:22px 0 28px}.advanced-grid>.panel{padding:19px;border-radius:19px}.advanced-page .upload{min-height:145px}.advanced-page .guide{margin:20px 0}}
+@media(prefers-reduced-motion:reduce){.advanced-page .upload,.advanced-page .primary,.advanced-page .download{transition:none!important}}
