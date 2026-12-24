@@ -18,6 +18,7 @@ https://apex-global-labs.github.io/bd-job-photo-resizer/
 - Bengali landing pages for all seven core tools, with reciprocal hreflang and localized instructions
 - Batch image resizing (up to 20 images) and multi-image A4 PDF conversion (up to 10 images), processed locally in the browser
 - Six-phase integrated roadmap in PROJECT-ROADMAP.md
+- Launch and growth operations playbook in LAUNCH-AND-GROWTH.md
 - Premium mobile-first workspace with drag-and-drop upload, persistent site-wide dark/light theme, accessible controls and skip navigation, custom SVG branding, reset and local browser processing
 - About, Contact, Privacy and Terms pages
 - XML sitemap and robots.txt
