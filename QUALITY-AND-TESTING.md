@@ -47,3 +47,13 @@ A successful workflow run is required before describing the latest source as tes
 - All English and Bengali tool landing pages and applicant guides are included in browser metadata/link checks.
 - JSON-LD is required on the homepage, tools directory, every tool landing page and all eight guides; every JSON-LD block must parse as valid JSON.
 - Structured data must describe visible page content. FAQ markup mirrors the FAQ text displayed on the relevant English tool pages; it is not a promise of FAQ rich-result display.
+
+
+## Phase 5 — Testing & Monetization Readiness (pre-release gate)
+- Automated regression coverage is maintained in `tests/browser-smoke.mjs`; the complete suite is intentionally run once after all planned phases are complete.
+- Final browser matrix: Chromium automation plus manual Android Chrome and iOS Safari checks at narrow mobile, standard mobile, tablet and desktop widths.
+- Accessibility review: keyboard-only navigation, visible focus, skip-link behavior, meaningful page language/landmarks/headings, labeled controls, reduced-motion behavior and screen-reader spot checks.
+- Privacy review: verify image bytes and source filenames are not sent to third-party endpoints; verify local object URLs are released on reset; inspect every external request and hosting disclosure.
+- Performance review: capture mobile and desktop Lighthouse reports for homepage, tool landing page, batch workspace and PDF workspace; report LCP, INP/TBT, CLS, accessibility and best-practices scores without assuming a score.
+- Monetization gate: keep AdSense/analytics scripts disabled until the site has passed content, navigation, privacy and policy review. No ads, tracking pixels, consent claims or publisher IDs are added in this phase. Approval is solely Google's decision and is not guaranteed.
+- Manual checks and external approvals must be reported separately from automated CI results. Do not call this phase fully verified until the final evidence is collected.
