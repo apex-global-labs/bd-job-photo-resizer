@@ -25,9 +25,9 @@
 ## Current release state — 24 December 2026
 - PR #19 is open and draft. Its branch is feat/premium-homepage-motion-phase-1.
 - Phases 1–6 are implemented in the draft PR, but the final combined test gate has not yet passed.
-- A re-audit found two Bengali guide legacy .html aliases that had not been synchronized with their clean-route index.html counterparts. The aliases are being brought back into exact parity.
-- The advanced workspace upload hover had a transform under prefers-reduced-motion; the reduced-motion rule is being corrected and tested.
-- Accessibility coverage is being expanded from homepage-only assertions to all 63 public HTML routes, including document language, main landmark, one primary heading, skip-link behavior, accessible names for buttons/links, labeled form controls and image alt attributes.
+- A re-audit found two Bengali guide legacy .html aliases that had not been synchronized with their clean-route index.html counterparts. Both legacy aliases have now been synchronized with their clean-route counterparts.
+- The advanced workspace upload hover had a transform under prefers-reduced-motion; the reduced-motion rule now removes that hover transform and is covered by browser regression.
+- Accessibility assertions now cover all 63 public HTML routes, including document language, main landmark, one primary heading, skip-link behavior, accessible names for buttons/links, labeled form controls and image alt attributes.
 - The roadmap is being reconciled with the actual six-phase PR #19 scope; older historical phase/PR statements are not release evidence.
 - Run #143 previously failed at browser/SEO smoke tests. Its failure was traced to Bengali alias parity. The new final combined run must execute on the resulting final PR head SHA.
 
