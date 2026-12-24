@@ -49,6 +49,42 @@ assert.equal(accessibilitySnapshot.h1Count,1,'homepage should expose one primary
 assert.deepEqual(accessibilitySnapshot.unlabeledButtons,[],'interactive buttons should have accessible names');
 assert.deepEqual(accessibilitySnapshot.unlabeledFields,[],'form fields should have associated labels or accessible names');
 assert.deepEqual(accessibilitySnapshot.imagesWithoutAlt,[],'images should declare alternative text');
+// Accessibility is checked on every one of the 63 retained public HTML routes,
+// including both clean directory routes and their legacy .html aliases.
+for(const file of inventory){
+ const auditPage=await browser.newPage({viewport:{width:390,height:844}});
+ await auditPage.goto(base+'/'+file);
+ const audit=await auditPage.evaluate(()=>({
+  lang:document.documentElement.lang,
+  mainCount:document.querySelectorAll('main').length,
+  h1Count:document.querySelectorAll('h1').length,
+  skipLinks:[...document.querySelectorAll('a.skip-link')].map(el=>({href:el.getAttribute('href'),name:(el.innerText||el.getAttribute('aria-label')||'').trim()})),
+  unlabeledButtons:[...document.querySelectorAll('button')].filter(el=>!el.disabled&&!el.getAttribute('aria-label')&&!el.title&&!el.innerText.trim()).map(el=>el.outerHTML.slice(0,180)),
+  unlabeledFields:[...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(el=>!el.disabled&&!el.labels?.length&&!el.getAttribute('aria-label')&&!el.getAttribute('aria-labelledby')).map(el=>el.id||el.outerHTML.slice(0,180)),
+  imagesWithoutAlt:[...document.querySelectorAll('img:not([alt])')].map(el=>el.src),
+  unnamedLinks:[...document.querySelectorAll('a[href]')].filter(el=>!el.innerText.trim()&&!el.getAttribute('aria-label')&&!el.title&&!el.querySelector('img[alt]:not([alt=""])')).map(el=>el.getAttribute('href'))
+ }));
+ assert.ok(audit.lang, file+' should declare a document language');
+ assert.equal(audit.mainCount,1,file+' should expose exactly one main landmark');
+ assert.equal(audit.h1Count,1,file+' should expose exactly one primary heading');
+ assert.equal(audit.skipLinks.length,1,file+' should expose exactly one skip link');
+ assert.ok(audit.skipLinks[0].href&&audit.skipLinks[0].name,file+' skip link should have a target and accessible name');
+ assert.deepEqual(audit.unlabeledButtons,[],file+' buttons should have accessible names');
+ assert.deepEqual(audit.unlabeledFields,[],file+' form fields should have associated labels or accessible names');
+ assert.deepEqual(audit.imagesWithoutAlt,[],file+' images should declare alt text');
+ assert.deepEqual(audit.unnamedLinks,[],file+' links should have accessible names');
+ await auditPage.keyboard.press('Tab');
+ assert.ok(await auditPage.evaluate(()=>document.activeElement.matches('a.skip-link')),file+' skip link should be the first keyboard stop');
+ await auditPage.close();
+}
+const reducedWorkspace=await browser.newPage({viewport:{width:390,height:844}});
+await reducedWorkspace.emulateMedia({reducedMotion:'reduce'});
+await reducedWorkspace.goto(base+'/batch-resizer.html');
+await reducedWorkspace.locator('.advanced-page .upload').hover();
+const reducedUpload=await reducedWorkspace.locator('.advanced-page .upload').evaluate(el=>({transform:getComputedStyle(el).transform,transition:getComputedStyle(el).transitionDuration}));
+assert.equal(reducedUpload.transform,'none','advanced upload hover must not transform under reduced motion');
+assert.ok(reducedUpload.transition.split(',').every(value=>parseFloat(value)<=0.001),'advanced workspace transitions must be disabled under reduced motion');
+await reducedWorkspace.close();
 const privacyPolicy=fs.readFileSync('privacy.html','utf8'),aboutPolicy=fs.readFileSync('about.html','utf8'),termsPolicy=fs.readFileSync('terms.html','utf8');
 assert.match(privacyPolicy,/does not intentionally embed Google Analytics or Google AdSense code/i,'privacy policy should accurately disclose current no-analytics/no-ads state');
 assert.match(privacyPolicy,/GitHub.*Privacy Statement/i,'privacy policy should distinguish hosting metadata from local image processing');
