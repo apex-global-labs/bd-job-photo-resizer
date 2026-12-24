@@ -1,59 +1,44 @@
 # BD Job Photo Resizer — Integrated Project Roadmap
 
-**Project:** BD Job Photo Resizer  
-**Hosting:** GitHub Pages + GitHub Actions (free)  
-**Processing:** Browser-local Canvas and browser APIs; no image-processing server  
-**Budget:** ৳0. No paid domain, hosting, API, theme, plugin or SEO service.
+**Hosting:** Free GitHub Pages  
+**Processing:** Browser-local image processing; no image-processing backend  
+**Scope:** Existing 63 public HTML routes (including clean routes and legacy aliases)
 
-## Delivery principles
-- Preserve existing resize, crop, format conversion and compression behavior unless a regression is identified and tested.
-- Every change is developed on a feature branch, tested by Playwright/GitHub Actions, reviewed, then merged and deployed only after checks pass.
-- Distinguish automated test results from manual device checks, public live checks, Search Console indexing and AdSense decisions.
-- Never describe convenience presets as official recruitment standards.
-- Never promise Google rankings, indexing, traffic or AdSense approval.
+## Delivery guardrails
+- Preserve the existing image engine, dimensions, file-size rules, formats, batch/PDF behavior, route inventory and privacy boundaries.
+- Do not add paid services, backend processing, analytics, advertising, service workers or PWA caching without separate approval.
+- Keep convenience presets distinct from official recruitment requirements.
+- Keep all work in PR #19 until the final combined checks pass and the user separately authorizes merge and deployment.
+- Report automated checks, manual device checks, live deployment, Search Console indexing and AdSense decisions separately. Never assume green.
 
-## Six integrated phases
+## Six-phase delivery plan and current PR scope
 
-| Phase | Scope | Acceptance evidence |
+| Phase | Delivered scope in PR #19 | Acceptance evidence |
 |---|---|---|
-| 1. Foundation & Branding | Product identity, responsive shell, Bengali/English UX, theme, accessible navigation | Browser tests, keyboard checks, responsive viewport checks |
-| 2. Core Tools | Photo/signature resize, crop, compression, custom dimensions, JPG/PNG/WebP conversion and validation | Pixel dimensions, output MIME type, real Blob byte-size checks, error cases |
-| 3. Advanced Tools | Batch resize, image-to-PDF, passport workflow, reusable job presets and richer previews | Multi-file tests, PDF signature/page count validation, memory/error handling |
-| 4. SEO & Content | Unique tool pages, Bengali/English guides, FAQ, structured data, sitemap, canonicals, internal links | XML/link/meta/schema validation, content review |
-| 5. Testing & Monetization | Cross-browser/mobile, keyboard/screen-reader, privacy, performance, AdSense policy-readiness | Playwright, Lighthouse evidence, manual device checklist, privacy/policy review |
-| 6. Launch & Growth | GitHub Pages release, Search Console sitemap/URL inspection, free analytics options, maintenance | Successful deploy run, live HTTP checks, GSC status reported separately |
+| 1 — Premium Homepage Hero | Dark emerald hero, primary CTA, decorative photo/signature previews, existing language/mode controls and workspace anchor retained; reduced-motion styling | Chromium interaction and responsive checks; reduced-motion emulation |
+| 2 — Site-wide Motion | Scroll reveal, card stagger and restrained hover motion with progressive enhancement; content remains visible without JavaScript/IntersectionObserver | Normal-motion and reduced-motion browser checks across page types |
+| 3 — Advanced Workspace | Scoped presentation for existing batch resize and image-to-PDF pages; processing behavior unchanged | Existing batch/PDF regression tests and reduced-motion hover checks |
+| 4 — Bilingual SEO Content | Existing English/Bengali guides expanded with upload/export checklists, FAQs and contextual internal links | 63-route inventory, clean/legacy alias parity, metadata, canonical, hreflang, link, sitemap and JSON-LD checks |
+| 5 — Testing & Monetization Readiness | Browser/SEO/privacy assertions, all-route accessibility sweep, manual device and Lighthouse evidence checklist | Combined Playwright/Chromium regression; accessibility checks on every public HTML route; manual checks reported separately |
+| 6 — Launch & Growth Operations | Release gates, Search Console review routine, first-30-day content plan, metrics and separate AdSense policy gate | Final SHA CI/build evidence; authorized release and live verification later; external outcomes never guaranteed |
 
-## Current verified baseline (13 Dec 2026)
-- Phase 1 and the existing core single-image tools are present in the repository.
-- Phase 2 premium homepage UI was merged in PR #3.
-- GitHub Actions run #34 completed successfully: browser/SEO smoke test, Pages artifact build and deployment all passed.
-- Search Console indexing, real Android/iOS manual checks and AdSense approval are not established by the Actions run.
+## Current release state — 24 December 2026
+- PR #19 is open and draft. Its branch is feat/premium-homepage-motion-phase-1.
+- Phases 1–6 are implemented in the draft PR, but the final combined test gate has not yet passed.
+- A re-audit found two Bengali guide legacy .html aliases that had not been synchronized with their clean-route index.html counterparts. The aliases are being brought back into exact parity.
+- The advanced workspace upload hover had a transform under prefers-reduced-motion; the reduced-motion rule is being corrected and tested.
+- Accessibility coverage is being expanded from homepage-only assertions to all 63 public HTML routes, including document language, main landmark, one primary heading, skip-link behavior, accessible names for buttons/links, labeled form controls and image alt attributes.
+- The roadmap is being reconciled with the actual six-phase PR #19 scope; older historical phase/PR statements are not release evidence.
+- Run #143 previously failed at browser/SEO smoke tests. Its failure was traced to Bengali alias parity. The new final combined run must execute on the resulting final PR head SHA.
 
-## Current integrated delivery status
-- Phase 1–2: delivered; premium homepage UI is merged and its Playwright, build and Pages deployment checks passed in run #34.
-- Phase 3: batch image resizing and multi-image A4 PDF generation were merged in PR #4 after Playwright and build checks passed. PR checks now skip production deployment; the production push workflow remains responsible for publishing main.
-- Phase 4: PR #5 adds Bengali landing pages for all seven core tools, reciprocal hreflang, structured metadata, sitemap coverage and accessibility-first navigation. Validation is pending.
-- Phase 5: site-wide persistent dark/light theme and automatic skip navigation are being added to content and tool pages. Playwright now checks keyboard skip links and theme persistence across the complete page set. Manual Android/iOS, screen-reader and Lighthouse evidence remains outstanding.
-- Phase 6: GitHub Pages deployment is automated on main. Search Console indexing, analytics setup and AdSense review remain external/manual tasks; no approval or ranking is assumed.
+## Final verification gate
+1. Confirm all 63 public HTML files remain present and all 31 legacy .html aliases are byte-identical to their clean-route /index.html counterparts.
+2. Run the complete existing image-engine, editor, batch ZIP, image-to-PDF, output-size, privacy/network and responsive regression suite.
+3. Run the complete SEO inventory: sitemap, robots, clean routes, local links, unique titles/descriptions, canonicals, Open Graph/Twitter metadata, hreflang and JSON-LD validity.
+4. Run accessibility checks on every public HTML route and reduced-motion checks for hero, site-wide reveal and advanced workspace hover.
+5. Require GitHub Actions browser/SEO tests and Pages artifact build to pass on the same final PR head SHA. PR validation must not deploy.
+6. Record Android Chrome, iOS Safari, screen-reader, privacy/network and Lighthouse evidence separately; automated Chromium is not a substitute for these manual checks.
+7. Do not merge or deploy until the user explicitly authorizes that final release step.
 
-
-## Premium tool-suite expansion (13 Dec 2026)
-- Precision editing controls are being added to the shared workspace: 90° rotation, horizontal/vertical flip, zoom-assisted crop, selectable background and transparent PNG output, iterative lossy compression targeting, and before/after size diagnostics.
-- Batch workflow expansion: progress feedback, best-effort KB target and ZIP export of completed outputs.
-- PDF workflow expansion: A4, US Letter or image-proportional pages, orientation, margins and JPEG quality settings.
-- These are browser-local features; the GitHub Pages static-hosting model remains unchanged. They must pass the current browser workflow before release.
-
-
-## SEO master upgrade (13 Dec 2026)
-- Added SoftwareApplication metadata to English core tool landing pages and Bengali advanced-tool pages; added Article metadata to all eight bilingual applicant guides and CollectionPage/ItemList metadata to the tools directory.
-- Added visible FAQ-aligned FAQPage data to the seven English core tool pages. Structured data is descriptive only and does not guarantee rich results or ranking.
-- Expanded browser SEO smoke coverage to include the complete bilingual tool and guide set and JSON-LD parse validation. Sitemap remains a static inventory and is checked against local repository files.
-- External Search Console actions, live indexing, backlink acquisition, Lighthouse field data and AdSense decisions remain separate from repository tests.
-
-
-## Direct tool-first UX and SEO expansion (13 Dec 2026)
-- Core English and Bengali tool landing pages place the live shared image workspace before explanatory SEO content; tool-specific presets are preselected from each landing page.
-- The workspace uses a responsive auto-height embedded view. The redundant “Open/Explore tool” CTA is removed; SEO copy, FAQs, breadcrumbs and related-tool links remain below the interactive workspace.
-- Expanded per-page Open Graph/Twitter metadata, author metadata, BreadcrumbList JSON-LD, Bengali FAQPage JSON-LD aligned to visible FAQs, and related bilingual internal links.
-- Browser smoke coverage checks direct tool visibility, correct preset selection, iframe height updates, absence of redundant CTA, and existing sitemap/canonical/hreflang/schema/link checks.
-- SEO remains quality-led: no keyword stuffing, purchased links, false official requirements, ranking guarantees or indexing guarantees.
+## Growth and external outcomes
+Search Console indexing, ranking, traffic, analytics availability and AdSense approval are not guaranteed by code changes or CI. Follow LAUNCH-AND-GROWTH.md only after an authorized release; do not introduce tracking or advertising as part of this PR.
